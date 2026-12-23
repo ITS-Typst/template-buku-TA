@@ -110,7 +110,7 @@ tanggal: "..."
 | `#kode-semu(...)` | Blok pseudocode/algoritma → masuk Daftar Kode Semu |
 | `#timeline-table(...)` | Tabel jadwal (Gantt-style) |
 | `#allow-table-break[...]` | Tabel panjang yang boleh terpotong antar halaman |
-| `@kunci-sitasi` | Sitasi pustaka dari `daftar-pustaka.bib` |
+| `@kunci-sitasi` | Sitasi pustaka dari `daftar-pustaka.bib`, format `template/its-apa.csl` |
 
 Lihat contoh pemakaian nyata di `content/chapters/*.typ` sebelum menulis pola baru.
 
