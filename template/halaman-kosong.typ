@@ -48,7 +48,7 @@
   for i in range(calc.min(starts.len(), ends.len())) {
     let start = starts.at(i).location()
     let end = ends.at(i).location()
-    let at-top = start.position().y <= 3cm + 1pt
+    let at-top = start.position().y <= page-margin.top + 1pt
     if end.page() == p + 1 and (start.page() == p - 1 or (start.page() == p and at-top)) {
       lang = starts.at(i).value
       break
