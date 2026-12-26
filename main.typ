@@ -99,6 +99,11 @@
 // Daftar Simbol
 #include "content/13-daftar-simbol.typ"
 
+// Pindah ke halaman ganjil SEBELUM reset counter(page) ke 1 — kalau tidak,
+// auto-trigger BAB 1 akan memicu halaman kosong setelah counter di-reset
+// dan "mencuri" nomor 1, membuat BAB 1 tercetak sebagai halaman 2.
+#halaman-kosong(lang: "id")
+
 // ============================================================
 // MAIN MATTER — penomoran arab
 // ============================================================
