@@ -14,7 +14,8 @@
       let fmt = here().page-numbering()
       if fmt != none {
         let pnum = counter(page).display(fmt)
-        if calc.odd(here().page()) { align(right, pnum) }
+        if not print-ready { align(right, pnum) }
+        else if calc.odd(here().page()) { align(right, pnum) }
         else { align(left, pnum) }
       }
     },
