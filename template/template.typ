@@ -8,12 +8,14 @@
   // Page setup
   set page(
     paper: "a4",
-    margin: (left: 3cm, right: 2cm, top: 3cm, bottom: 2.5cm),
+    margin: page-margin,
+    foreground: filler-foreground,
     footer: context {
       let fmt = here().page-numbering()
       if fmt != none {
         let pnum = counter(page).display(fmt)
-        if calc.odd(here().page()) { align(right, pnum) }
+        if not print-ready { align(right, pnum) }
+        else if calc.odd(here().page()) { align(right, pnum) }
         else { align(left, pnum) }
       }
     },
@@ -68,8 +70,8 @@
     counter(figure.where(kind: table)).update(0)
     counter(figure.where(kind: "kode")).update(0)
 
-    // Bab bernomor: mulai di halaman ganjil (cetak bolak-balik).
-    pagebreak(weak: true)
+    // print-ready: mulai di halaman ganjil (cetak bolak-balik).
+    halaman-kosong(lang: "id")
 
     align(center)[
       #block(above: 0pt, below: 0pt,

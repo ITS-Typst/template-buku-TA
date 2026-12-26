@@ -75,6 +75,8 @@ references/
 Struktur **bilingual** — hampir semua field teks punya `id:` dan `en:`:
 
 ```yaml
+print-ready: true                  # true: margin cermin + halaman kosong; false: soft copy
+
 kode-mk: "EF234801"
 
 judul: { id: "...", en: "..." }

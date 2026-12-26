@@ -27,6 +27,10 @@
 
 // ============================================================
 // HALAMAN SAMPUL (tanpa nomor halaman)
+//
+// Cover & halaman judul tidak punya heading, jadi tidak ada auto-trigger
+// (lihat catatan di FRONT MATTER di bawah) — halaman-kosong() di sini
+// harus tetap dipanggil manual.
 // ============================================================
 #set page(numbering: none)
 
@@ -42,97 +46,82 @@
 
 // ============================================================
 // FRONT MATTER — penomoran romawi, mulai i dari Lembar Pengesahan
+//
+// Mulai dari sini, setiap bagian punya heading (lewat headz()), jadi
+// pergantian ke halaman ganjil + halaman kosong sudah otomatis dipicu oleh
+// show-rule heading level 1 di template.typ — tidak perlu halaman-kosong()
+// manual lagi antar-bagian. Panggilan manual HANYA ditulis saat bagian yang
+// baru selesai berbahasa Inggris, karena trigger otomatis selalu memakai
+// teks "id"; tanpa ini teks halaman kosong akan salah bahasa.
 // ============================================================
 #set page(numbering: "i")
 #counter(page).update(1)
 
 // Lembar Pengesahan
 #lembar-pengesahan(data, lang: "id")
-#halaman-kosong(lang: "id")
 #lembar-pengesahan(data, lang: "en")
 #halaman-kosong(lang: "en")
 
 // Pernyataan Orisinalitas
 #pernyataan-orisinalitas(data, lang: "id")
-#halaman-kosong(lang: "id")
 #pernyataan-orisinalitas(data, lang: "en")
 #halaman-kosong(lang: "en")
 
 // Pernyataan Kode Etik Penggunaan AI Generatif
 #pernyataan-ai(data)
-#halaman-kosong(lang: "id")
 
 // Abstrak
 #halaman-abstrak(data, lang: "id")
-#halaman-kosong(lang: "id")
 #halaman-abstrak(data, lang: "en")
 #halaman-kosong(lang: "en")
 
 // Kata Pengantar
 #kata-pengantar(data)
-#halaman-kosong(lang: "id")
 
 // Daftar Isi
 #include "content/07-daftar-isi.typ"
 
 // Daftar Gambar
 #include "content/08-daftar-gambar.typ"
-#halaman-kosong(lang: "id")
 
 // Daftar Tabel
 #include "content/09-daftar-tabel.typ"
-#halaman-kosong(lang: "id")
 
 // Daftar Kode Semu
 #include "content/10-daftar-kode-semu.typ"
-#halaman-kosong(lang: "id")
 
 // Daftar Kode Sumber
 #include "content/11-daftar-kode-sumber.typ"
-#halaman-kosong(lang: "id")
 
 // Daftar Singkatan
 #include "content/12-daftar-singkatan.typ"
-#halaman-kosong(lang: "id")
 
 // Daftar Simbol
 #include "content/13-daftar-simbol.typ"
-#halaman-kosong(lang: "id")
 
 // ============================================================
 // MAIN MATTER — penomoran arab
 // ============================================================
-
-// #pagebreak()
 #set page(numbering: "1")
 #counter(page).update(1)
 #counter(heading).update(0)
 
 // Bab-bab — edit di content/chapters/01-bab1.typ dst.
+// Tidak perlu halaman-kosong() manual antar bab: setiap "= BAB ..." sudah
+// otomatis memicu halaman ganjil lewat show-rule di template.typ.
 #include "content/chapters/01-bab1.typ"
-// #halaman-kosong(lang: "id")
-
 #include "content/chapters/02-bab2.typ"
-#halaman-kosong(lang: "id")
-
 #include "content/chapters/03-bab3.typ"
-// #halaman-kosong(lang: "id")
-
 #include "content/chapters/04-bab4.typ"
-// #halaman-kosong(lang: "id")
-
 #include "content/chapters/05-bab5.typ"
-#halaman-kosong(lang: "id")
 
 // #include "content/chapters/06-bab6.typ"
 
 // Daftar Pustaka
 #include "content/14-daftar-pustaka.typ"
-#halaman-kosong(lang: "id")
 
 // Lampiran
 #include "content/15-lampiran.typ"
-#halaman-kosong(lang: "id")
 
 // Biodata Penulis — bagian terakhir, blank page tanpa trailing break
 #biodata-penulis(data)
